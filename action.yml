@@ -1,0 +1,42 @@
+name: AI-ready check
+description: Check if a local business website gives AI assistants what they need to recommend it (city, schema, FAQ, hours, phone, reviews, AI crawler access).
+author: Randika Prasad
+branding:
+  icon: check-circle
+  color: purple
+inputs:
+  url:
+    description: Website to check, e.g. yourbusiness.com
+    required: true
+  city:
+    description: City the business serves, e.g. "Tulsa, OK"
+    required: false
+    default: ""
+  min-score:
+    description: Fail the step if fewer checks pass
+    required: false
+    default: "0"
+outputs:
+  passed:
+    description: Number of checks passed
+    value: ${{ steps.run.outputs.passed }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - id: run
+      shell: bash
+      env:
+        ARC_URL: ${{ inputs.url }}
+        ARC_CITY: ${{ inputs.city }}
+        ARC_MIN: ${{ inputs.min-score }}
+      run: |
+        set +e
+        cd "$GITHUB_ACTION_PATH"
+        python -m ai_ready_check "$ARC_URL" --city "$ARC_CITY" --json > "$RUNNER_TEMP/arc.json"
+        python -m ai_ready_check "$ARC_URL" --city "$ARC_CITY" --min-score "$ARC_MIN"
+        status=$?
+        python -c "import json,os;d=json.load(open(os.environ['RUNNER_TEMP']+'/arc.json'));print('passed='+str(d['passed']))" >> "$GITHUB_OUTPUT" || true
+        exit $status

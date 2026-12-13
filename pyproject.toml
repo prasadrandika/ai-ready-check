@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-ready-check"
+version = "0.1.0"
+description = "Check if a local business website gives AI assistants (ChatGPT, Gemini, Perplexity, Claude) what they need to recommend it."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Randika Prasad"}]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ai", "seo", "geo", "local-seo", "schema", "robots-txt", "llm"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Internet :: WWW/HTTP :: Site Management"]
+
+[project.urls]
+Homepage = "https://github.com/prasadrandika/ai-ready-check"
+"Free AI visibility report" = "https://askedfirsthq.com/free-report.html"
+
+[project.scripts]
+ai-ready-check = "ai_ready_check.__main__:main"
+
+[tool.setuptools]
+packages = ["ai_ready_check"]
